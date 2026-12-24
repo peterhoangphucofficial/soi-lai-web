@@ -24,8 +24,8 @@ input{width:100%;height:46px;margin-top:3px;padding:0 12px;font:700 16px "JetBra
 .bill p{font:15px/1.45 "Be Vietnam Pro",sans-serif;margin:10px 0 0}
 button{font:600 16px "Be Vietnam Pro",sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}button.s{background:#0000;color:var(--ink);border:2px solid var(--line)}
 .rep{border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,13em) minmax(0,12em) minmax(0,1fr);gap:4px 18px;padding:12px 0}.rep b.v{color:var(--red)}
-a{color:inherit;font-weight:600}a.cta{display:inline-block;padding:12px 22px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}.price{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;margin:0 0 12px}
-input[type=checkbox]{accent-color:var(--red)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}ul{margin:0;padding-left:20px}li{margin-bottom:7px}
+a{color:inherit;font-weight:600}a.cta{display:inline-block;padding:12px 22px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}.price{font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1;margin:0 0 12px}
+select{width:100%;height:46px;margin-top:3px;padding:0 8px;font:600 16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px}input[type=checkbox]{accent-color:var(--red)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}ul{margin:0;padding-left:20px}li{margin-bottom:7px}
 details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer;min-height:28px}details p{margin:8px 0 0}footer{font-size:14px}
 @media(max-width:760px){.hero,.two,.steps{grid-template-columns:minmax(0,1fr)}.bill{position:relative;top:0}.rep{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
@@ -37,15 +37,16 @@ details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;
 <div><div class="bill" id="bill" aria-live="polite"></div><p style="margin:30px 0 0"><a class="cta" href="#dat">Soi cả shop, xem trước miễn phí</a></p></div></section>
 <section><h2>Gửi bảng của shop, xem kết quả trước, ưng mới trả tiền.</h2>
 <p>Máy tính lãi miễn phí trên mạng có nhiều. Cái khó là gom đủ số của mấy chục mã rồi quyết định làm gì với từng mã. Báo cáo Soi Lãi làm phần đó. Trích từ báo cáo của một shop ví dụ:</p><div id="rep"></div><p style="margin-top:14px"><a href="bao-cao-mau.html" data-ev="xem_mau">Xem cả báo cáo mẫu</a> &nbsp; <a href="Soi-Lai-mau-nhap-lieu.xlsx" download data-ev="tai_mau">Tải bảng nhập liệu (Excel)</a></p></section>
-<section class="k"><h2>Ba bước, không cần đưa mật khẩu shop</h2><div class="steps">
-<div><h3>Bạn điền một bảng</h3><p>Giá bán, giá vốn, số đã giao, số hoàn, tiền quảng cáo của từng mã. Không gửi tên hay số điện thoại người mua.</p></div>
-<div><h3>Chúng tôi soi từng mã</h3><p>Phần mềm tính theo công thức cố định. Có người kiểm lại trước khi gửi và chịu trách nhiệm về kết quả.</p></div>
-<div><h3>Bạn xem trước, rồi mới quyết</h3><p>Bản xem trước miễn phí cho biết bao nhiêu mã đang lỗ, mất bao nhiêu tiền, và lời khuyên trọn vẹn cho mã nặng nhất. Trả tiền thì nhận đủ cả shop: mỗi mã một kết luận: giữ, sửa giá, cắt quảng cáo, tăng giá hoặc ngừng. Kèm giá hòa vốn và giá cần bán.</p></div></div></section>
-<section class="two"><div><h2>Một lần soi</h2><p class="price">299.000đ</p><ul><li>Tối đa 50 mã đang bán</li><li>Xem trước miễn phí trong 48 giờ sau khi đủ số liệu</li><li>Ưng thì trả tiền, nhận bản đầy đủ trong 24 giờ</li><li>Tính lại miễn phí 1 lần trong 7 ngày</li><li>Không có mã nào cần sửa giá, cắt quảng cáo hoặc ngừng bán: không thu tiền</li><li>Xóa file của bạn sau 30 ngày</li></ul><p style="margin-top:14px;font-size:14px">Khi xử lý file, chúng tôi có dùng công cụ AI của bên thứ ba, có thể đặt ở nước ngoài. Bạn có thể đổi tên sản phẩm thành ký hiệu. <a href="dieu-khoan.html">Đọc điều khoản đầy đủ</a>.</p></div>
+<section style="border-top:2px solid var(--line)"><h2>Chọn thứ shop đang cần</h2><p>Gói nào cũng xem trước miễn phí, ưng mới trả tiền. Tối đa 50 mã mỗi lần.</p><div class="steps">
+<div><h3>Soi Lãi</h3><p class="price">299.000đ</p><p>Mã nào đang lỗ, vì sao, và nên giữ, sửa giá, cắt quảng cáo hay ngừng. <a href="bao-cao-mau.html" data-ev="xem_mau">Xem mẫu</a></p></div>
+<div><h3>Soi Sale Tết</h3><p class="price">149.000đ</p><p>Từng mã giảm được tối đa bao nhiêu, và phải bán thêm bao nhiêu để bù. <a href="bao-cao-sale-mau.html" data-ev="xem_mau">Xem mẫu</a></p></div>
+<div><h3>Cả hai</h3><p class="price">399.000đ</p><p>Dùng chung một bảng số liệu. Rẻ hơn 49.000đ so với lấy riêng từng gói.</p></div></div></section>
+<section class="two k"><div><h2>Từ lúc gửi tới lúc dùng</h2><ul><li>Bạn gửi yêu cầu, chúng tôi nhắn lại hướng dẫn điền bảng. Không cần mật khẩu shop, không cần thông tin người mua</li><li>Phần mềm tính theo công thức cố định, có người kiểm lại và chịu trách nhiệm</li><li>Đủ số liệu: có bản xem trước trong 48 giờ, miễn phí</li><li>Ưng thì chuyển khoản bằng mã QR chúng tôi gửi riêng, ghi đúng mã đơn của bạn</li><li>Tiền về: nhận bản đầy đủ trong 24 giờ</li><li>Trong 7 ngày: tính lại miễn phí 1 lần nếu sai số hoặc bạn đổi giá</li><li>Báo cáo không chỉ ra mã nào cần chỉnh: không thu tiền</li><li>Sau 30 ngày: xóa file của bạn</li></ul><p style="margin-top:14px;font-size:14px">Chúng tôi không hỏi mật khẩu shop hay mã OTP. Khi xử lý file, chúng tôi có dùng công cụ AI của bên thứ ba, có thể đặt ở nước ngoài. Bạn có thể đổi tên sản phẩm thành ký hiệu. <a href="dieu-khoan.html">Đọc điều khoản đầy đủ</a>.</p></div>
 <div id="dat"><h2>Xin xem trước miễn phí</h2><p id="intro">Để lại vài dòng. Có người nhắn lại hướng dẫn điền bảng. Xem trước không mất tiền.</p>
 <form id="order" style="grid-template-columns:minmax(0,1fr)" novalidate>
 <label for="contact">Số Zalo hoặc email<input id="contact" maxlength="120" autocomplete="off"></label>
 <label for="sells">Shop bán gì<input id="sells" maxlength="200" autocomplete="off"></label>
+<label for="product">Bạn cần gì<select id="product"><option value="soi-lai">Soi Lãi, 299.000đ</option><option value="soi-sale">Soi Sale Tết, 149.000đ</option><option value="ca-hai">Cả hai, 399.000đ</option></select></label>
 <label for="count">Số mã đang bán<input id="count" inputmode="numeric" maxlength="6" autocomplete="off"></label>
 <label for="worry">Điều bạn lo nhất (không bắt buộc)<input id="worry" maxlength="600" autocomplete="off"></label>
 <input id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
@@ -55,6 +56,7 @@ details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;
 <details open><summary>Khi nào không nên mua?</summary><p>Khi bạn có dưới 5 mã, máy tính phía trên là đủ. Khi phần mềm bạn đang dùng đã trừ đủ vốn, hoàn và quảng cáo theo từng mã, bạn cũng không cần chúng tôi.</p></details>
 <details><summary>Tôi không nhớ chính xác giá vốn thì sao?</summary><p>Mã nào thiếu giá vốn thì không kết luận được. Bạn có thể ước lượng, và báo cáo chỉ đúng tới mức con số đó.</p></details>
 <details><summary>Tăng giá theo báo cáo có mất đơn không?</summary><p>Có thể. Giá đề xuất giả định số đơn giữ nguyên, nên hãy thử từng mã và theo dõi trước khi áp dụng rộng.</p></details>
+<details><summary>Trả tiền thế nào cho an toàn?</summary><p>Bạn xem trước kết quả của chính shop mình rồi mới trả. Chúng tôi gửi riêng một ảnh có mã QR, số tiền và mã đơn. Trước khi chuyển, hãy kiểm tra mã đơn trong ảnh trùng với mã bạn đã nhận.</p></details>
 <details><summary>Có phải tư vấn thuế không?</summary><p>Không. Báo cáo chỉ trừ phần thuế sàn đã khấu trừ theo số bạn cung cấp.</p></details></section>
 <section class="k"><h2>Tự tính cũng được</h2><ul><li><a href="cach-tinh-lai-that-shopee-tiktok-shop.html">Cách tính lãi thật một sản phẩm bán trên Shopee, TikTok Shop</a></li><li><a href="gia-hoa-von-sau-phi-san.html">Tính giá hòa vốn sau phí sàn, hàng hoàn và quảng cáo</a></li><li><a href="quang-cao-toi-da-cho-moi-san-pham.html">Mỗi sản phẩm nên chạy quảng cáo tối đa bao nhiêu?</a></li></ul></section>
 <section id="gy" hidden><h2>Chỗ nào làm bạn chưa muốn dùng?</h2><p>Nói thẳng giúp chúng tôi, một câu cũng được. Góp ý không kèm tên. Đừng ghi số điện thoại hay email ở đây.</p>
@@ -147,8 +149,8 @@ $('order').addEventListener('submit',async e=>{
  if($('website').value)return say('Đã nhận.');
  const code='SL-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
  $('send').disabled=true;say('Đang gửi...');
- try{const r=await fetch(CONFIG.api,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({code,contact,sells:val('sells'),sku_count:count,worry:val('worry'),source,consent:true})});
-  if(!r.ok)throw 0;ev('gui_don');$('order').reset();say(`Đã nhận yêu cầu ${code}. Hãy lưu mã này.`)}
+ try{const r=await fetch(CONFIG.api,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({code,contact,sells:val('sells'),sku_count:count,product:$('product').value,worry:val('worry'),source,consent:true})});
+  if(!r.ok)throw 0;ev('gui_don');$('order').reset();$('ok').innerHTML=`Đã nhận yêu cầu ${code}. Hãy lưu mã này.<br>Làm trước cho nhanh: <a href="Soi-Lai-mau-nhap-lieu.xlsx" download>tải bảng Excel</a>, điền số của shop. Khi chúng tôi nhắn, bạn gửi lại file và mã này.`}
  catch{ev('loi_gui');say(CONFIG.contact?`Chưa gửi được. Thử lại sau, hoặc liên hệ ${CONFIG.contact}.`:'Chưa gửi được, thông tin chưa được lưu. Bạn thử lại sau ít phút.')}
  $('send').disabled=false});
 }</script></body></html>
