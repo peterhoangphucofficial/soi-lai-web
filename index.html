@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Soi Lãi shop online</title>
+<meta name="claude:search" content="Trang tính lãi thật cho người bán Shopee và TikTok Shop. Nhập giá bán, vốn, phí sàn, hàng hoàn, quảng cáo và xem hóa đơn nhiệt đổi theo từng số, kèm giá hòa vốn. Bên dưới là dịch vụ soi cả shop. Máy tính lợi nhuận, profit calculator, landing page màu giấy kraft.">
+<meta name="description" content="Nhập giá bán, vốn, phí sàn, hàng hoàn và quảng cáo để xem một sản phẩm lãi hay lỗ thật. Miễn phí, tính ngay trên máy bạn.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--kraft:light-dark(#cf9f66,#4a3520);--ink:light-dark(#1b1410,#fbf1e3);--bg:light-dark(#fff,#1a130d);--red:light-dark(#b81219,#ff6b63);--line:light-dark(#1b1410,#8a735a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+section,footer{padding:clamp(28px,4vw,60px) max(16px,calc(50vw - 580px))}.k{background:var(--kraft)}
+h1,h2{line-height:1.1;margin:0 0 14px;text-wrap:balance;font-weight:800}h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{margin:0 0 4px;font-size:18px}p{margin:0 0 12px;max-width:66ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:20px}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}
+input{width:100%;height:46px;margin-top:3px;padding:0 12px;font:700 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px}input[aria-invalid=true]{border-color:#e0101a;outline:2px solid #e0101a}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bill{background:#fff;color:#1b1410;font:15px/1.5 "JetBrains Mono",monospace;padding:26px 20px 34px;box-shadow:10px 12px 0 rgb(0 0 0/.18);position:sticky;top:20px}
+.bill::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fff 50%,#0000 50%) 0 0/14px 10px,linear-gradient(-135deg,#fff 50%,#0000 50%) 0 0/14px 10px}
+.bill h2{font:800 19px "Be Vietnam Pro",sans-serif;text-align:center;margin:0}.bill small{display:block;text-align:center;font-size:13px;margin-bottom:10px}
+.bill div{display:flex;justify-content:space-between;gap:10px}.bill div b{white-space:nowrap}.bill hr{border:0;border-top:2px dashed #1b1410;margin:10px 0}.bill .sum{font-size:21px;font-weight:700}.bad{color:#b81219}
+.stamp{display:block;width:max-content;max-width:100%;margin:14px auto 6px;padding:4px 14px;border:4px solid;border-radius:6px;font:800 21px "Be Vietnam Pro",sans-serif;transform:rotate(-4deg)}
+.bill p{font:15px/1.45 "Be Vietnam Pro",sans-serif;margin:10px 0 0}
+button{font:600 16px "Be Vietnam Pro",sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}button.s{background:#0000;color:var(--ink);border:2px solid var(--line)}
+.rep{border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,13em) minmax(0,12em) minmax(0,1fr);gap:4px 18px;padding:12px 0}.rep b.v{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}.price{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;margin:0 0 12px}
+input[type=checkbox]{accent-color:var(--red)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}ul{margin:0;padding-left:20px}li{margin-bottom:7px}
+details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer;min-height:28px}details p{margin:8px 0 0}footer{font-size:14px}
+@media(max-width:760px){.hero,.two,.steps{grid-template-columns:minmax(0,1fr)}.bill{position:relative;top:0}.rep{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<section class="k hero"><div><h1>Bán chạy chưa chắc có lãi. Soi thử một mã.</h1>
+<p>Nhập số của một sản phẩm. Hóa đơn bên cạnh tính lại ngay, và số bạn nhập không rời khỏi máy.</p>
+<form id="f"></form>
+<p style="margin-top:14px;font-size:14px">Đang điền số ví dụ. Mức phí và thuế thật xem trong bảng đối soát của shop bạn, vì mỗi ngành hàng và chương trình mỗi khác.</p>
+<button class="s" id="reset">Điền lại số ví dụ</button></div>
+<div class="bill" id="bill" aria-live="polite"></div></section>
+<section><h2>Soi một mã thì miễn phí. Soi cả shop thì gửi chúng tôi làm.</h2>
+<p>Máy tính lãi miễn phí trên mạng có nhiều. Cái khó là gom đủ số của mấy chục mã rồi quyết định làm gì với từng mã. Báo cáo Soi Lãi làm phần đó. Trích từ báo cáo của một shop ví dụ:</p><div id="rep"></div></section>
+<section class="k"><h2>Ba bước, không cần đưa mật khẩu shop</h2><div class="steps">
+<div><h3>Bạn điền một bảng</h3><p>Giá bán, giá vốn, số đã giao, số hoàn, tiền quảng cáo của từng mã. Không gửi tên hay số điện thoại người mua.</p></div>
+<div><h3>Chúng tôi soi từng mã</h3><p>Phần mềm tính theo công thức cố định. Có người kiểm lại trước khi gửi và chịu trách nhiệm về kết quả.</p></div>
+<div><h3>Bạn nhận danh sách việc</h3><p>Mỗi mã một kết luận: giữ, sửa giá, cắt quảng cáo, tăng giá hoặc ngừng. Kèm giá hòa vốn và giá cần bán.</p></div></div></section>
+<section class="two"><div><h2>Một lần soi</h2><p class="price">299.000đ</p><ul><li>Tối đa 50 mã đang bán</li><li>Có báo cáo trong 48 giờ sau khi đủ số liệu và thanh toán</li><li>Tính lại miễn phí 1 lần trong 7 ngày</li><li>Không có mã nào cần sửa giá, cắt quảng cáo hoặc ngừng bán: hoàn 100%</li><li>Xóa file của bạn sau 30 ngày</li></ul><p style="margin-top:14px;font-size:14px">Khi xử lý file, chúng tôi có dùng công cụ AI của bên thứ ba, có thể đặt ở nước ngoài. Bạn có thể đổi tên sản phẩm thành ký hiệu. Điều khoản đầy đủ được gửi trước khi bạn chuyển tiền.</p></div>
+<div><h2>Đặt soi shop</h2><p id="intro">Để lại vài dòng. Có người nhắn lại hỏi thêm và gửi file mẫu. Chưa phải trả tiền ở bước này.</p>
+<form id="order" style="grid-template-columns:minmax(0,1fr)" novalidate>
+<label for="contact">Số Zalo hoặc email<input id="contact" maxlength="120" autocomplete="off"></label>
+<label for="sells">Shop bán gì<input id="sells" maxlength="200" autocomplete="off"></label>
+<label for="count">Số mã đang bán<input id="count" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+<label for="worry">Điều bạn lo nhất (không bắt buộc)<input id="worry" maxlength="600" autocomplete="off"></label>
+<input id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label for="agree" style="flex-direction:row;justify-content:flex-start;gap:10px;font-weight:400"><input id="agree" type="checkbox" style="width:22px;height:22px;margin:0;flex:none">Tôi đồng ý để Soi Lãi lưu thông tin này và liên hệ tôi về yêu cầu soi shop. Thông tin được xóa sau 30 ngày nếu không thành đơn.</label>
+<button id="send">Gửi yêu cầu</button><p id="ok" role="status" style="font-weight:600"></p></form><p id="who" style="font-size:14px"></p></div></section>
+<section><h2>Hỏi trước khi trả tiền</h2>
+<details open><summary>Khi nào không nên mua?</summary><p>Khi bạn có dưới 5 mã, máy tính phía trên là đủ. Khi phần mềm bạn đang dùng đã trừ đủ vốn, hoàn và quảng cáo theo từng mã, bạn cũng không cần chúng tôi.</p></details>
+<details><summary>Tôi không nhớ chính xác giá vốn thì sao?</summary><p>Mã nào thiếu giá vốn thì không kết luận được. Bạn có thể ước lượng, và báo cáo chỉ đúng tới mức con số đó.</p></details>
+<details><summary>Tăng giá theo báo cáo có mất đơn không?</summary><p>Có thể. Giá đề xuất giả định số đơn giữ nguyên, nên hãy thử từng mã và theo dõi trước khi áp dụng rộng.</p></details>
+<details><summary>Có phải tư vấn thuế không?</summary><p>Không. Báo cáo chỉ trừ phần thuế sàn đã khấu trừ theo số bạn cung cấp.</p></details></section>
+<footer class="k">Soi Lãi. Công cụ độc lập, không thuộc và không được bảo trợ bởi Shopee hay TikTok Shop.</footer>
+<script>// Lõi tính lãi. Dùng chung cho trang web và báo cáo, không có phụ thuộc.
+(function (root) {
+  const LABEL = { stop: 'Tăng giá hoặc ngừng', ads: 'Cắt quảng cáo', price: 'Sửa giá', keep: 'Giữ', nodata: 'Chưa đủ dữ liệu' };
+
+  // shop: feePct, taxPct, orderFee, perOrder (số sp/đơn), returnCost (mất thêm mỗi đơn hoàn), target (% lãi trên giá sau voucher)
+  // sku: price, voucher, cost, pack, sold (đã giao, không hoàn), returned, ads (tổng trong kỳ), feePct (tùy chọn, ghi đè shop)
+  function analyse(sku, shop) {
+    const n = sku.sold, fee = (sku.feePct ?? shop.feePct) / 100, tax = shop.taxPct / 100, target = shop.target / 100;
+    const base = sku.price - sku.voucher;
+    const orderFee = shop.orderFee / shop.perOrder;
+    const unit = base * (1 - fee - tax) - orderFee - sku.cost - sku.pack;
+    const returns = sku.returned * (shop.returnCost + sku.pack * shop.perOrder);
+    const beforeAds = n * unit - returns;
+    const profit = beforeAds - sku.ads;
+    const revenue = n * base;
+    const r = { base, unit, revenue, feeTotal: revenue * fee, taxTotal: revenue * tax, orderFeeTotal: n * orderFee,
+      costTotal: n * (sku.cost + sku.pack), returns, ads: sku.ads, beforeAds, profit };
+    if (!(n > 0)) { const v = sku.ads > 0 ? 'ads' : 'nodata'; return { ...r, perUnit: null, margin: null, breakEven: null, targetPrice: null, maxAds: 0, verdict: v, label: LABEL[v] }; }
+    const load = orderFee + sku.cost + sku.pack + (returns + sku.ads) / n;
+    const at = m => { const d = 1 - fee - tax - m; return d > 0 ? sku.voucher + load / d : null; };
+    const margin = base > 0 ? profit / revenue : null;
+    const verdict = beforeAds <= 0 ? 'stop' : profit < 0 ? 'ads' : margin < target ? 'price' : 'keep';
+    return { ...r, perUnit: profit / n, margin, breakEven: at(0), targetPrice: at(target), maxAds: Math.max(0, beforeAds - target * revenue), verdict, label: LABEL[verdict] };
+  }
+
+  // "199.000", "199,000", "199000đ", "12,5" -> số. Trả NaN khi không hiểu.
+  function num(v) {
+    let s = String(v ?? '').trim().replace(/[đ₫%\s]/gi, '');
+    if (s === '') return 0;
+    if (/^-?\d{1,3}([.,]\d{3})+$/.test(s)) s = s.replace(/[.,]/g, '');
+    else s = s.replace(',', '.');
+    return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+  }
+  const vnd = n => n == null ? '–' : (Math.round(n) || 0).toLocaleString('vi-VN') + 'đ';
+  const roundUp = (n, step = 1000) => n == null ? null : Math.ceil(n / step - 1e-9) * step;
+  const pl = n => (n < 0 ? 'Lỗ' : 'Lãi') + ' cả kỳ ' + vnd(Math.abs(n));
+  const api = { pl, analyse, num, vnd, roundUp, LABEL };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SoiLai = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>{
+const CONFIG={"provider":""};
+const REPORT=[{"name":"Váy đầm hoa","verdict":"stop","label":"Tăng giá hoặc ngừng","text":"Lỗ cả kỳ 946.400đ. Giá hòa vốn 360.000đ, cao hơn giá đang bán."},{"name":"Áo thun cổ tròn","verdict":"ads","label":"Cắt quảng cáo","text":"Lỗ cả kỳ 364.200đ. Quảng cáo nên tối đa 4.267.800đ."},{"name":"Mũ lưỡi trai","verdict":"price","label":"Sửa giá","text":"Lãi cả kỳ 552.560đ. Giá cần bán 134.000đ."},{"name":"Quần short kaki","verdict":"keep","label":"Giữ","text":"Lãi cả kỳ 4.287.750đ. Giá hòa vốn 177.000đ."},{"name":"Túi tote","verdict":"keep","label":"Giữ","text":"Lãi cả kỳ 4.291.650đ. Giá hòa vốn 63.000đ."}];
+const F=[['price','Giá bán',199000],['voucher','Voucher shop chịu',10000],['cost','Giá vốn',85000],['pack','Đóng gói',4000],['feePct','Phí sàn (%)',20],['taxPct','Thuế sàn khấu trừ (%)',1.5],['orderFee','Phí cố định mỗi đơn',3000],['returnCost','Mất thêm mỗi đơn hoàn',15000],['sold','Số đã giao',120],['returned','Số đơn hoàn',12],['ads','Quảng cáo cả kỳ',6900000],['target','Mục tiêu lãi (%)',10]];
+const $=i=>document.getElementById(i),{analyse,num,vnd,roundUp}=SoiLai,show=v=>v.toLocaleString('vi-VN');
+$('f').innerHTML=F.map(([k,l,v])=>`<label for="${k}">${l}<input id="${k}" inputmode="decimal" autocomplete="off" value="${show(v)}"></label>`).join('');
+const row=(l,n)=>`<div><span>${l}</span><b>${vnd(n)}</b></div>`;
+function draw(){
+ const x={};let bad='';
+ for(const[k,l]of F){const v=num($(k).value),no=!(v>=0)||((k==='price'||k==='cost')&&!v)||(k==='feePct'&&v>0&&v<1);$(k).setAttribute('aria-invalid',no);if(no&&!bad)bad=l;x[k]=v}
+ if(!bad&&x.voucher>=x.price)bad='Voucher shop chịu';
+ if(!bad&&x.feePct+x.taxPct+x.target>=100)bad='Phí sàn, thuế và mục tiêu (tổng phải dưới 100%)';
+ if(bad){$('bill').innerHTML=`<h2>Chưa tính được</h2><p>Xem lại ô: ${bad}.</p>`;return}
+ const r=analyse(x,{...x,perOrder:1}),lo=r.profit<0;
+ const say={stop:`Chưa tính quảng cáo đã lỗ. Cần bán từ ${vnd(roundUp(r.breakEven))} mới hòa vốn ở mức quảng cáo này.`,ads:r.maxAds<=0?'Hàng bán có lãi, quảng cáo ăn hết. Tắt hẳn vẫn chưa đạt mục tiêu, nên cần thử nâng giá.':`Hàng bán có lãi, quảng cáo ăn hết. Muốn đạt mục tiêu thì quảng cáo tối đa ${vnd(r.maxAds)}.`,price:`Còn lãi nhưng dưới mục tiêu. Giá cần bán: ${vnd(roundUp(r.targetPrice))}.`,keep:'Đạt mục tiêu lãi. Giữ mã này.',nodata:'Nhập số đã giao để xem kết luận.'}[r.verdict];
+ $('bill').innerHTML=`<h2>Hóa đơn lãi thật</h2><small>${show(x.sold)} sản phẩm đã giao</small>${row('Thu sau voucher',r.revenue)}<hr>${row('Phí sàn',-r.feeTotal-r.orderFeeTotal)}${row('Thuế khấu trừ',-r.taxTotal)}${row('Vốn + đóng gói',-r.costTotal)}${row('Hàng hoàn',-r.returns)}${row('Quảng cáo',-r.ads)}<hr><div class="sum ${lo?'bad':''}"><span>${lo?'Lỗ':'Lãi'}</span><b>${vnd(r.profit)}</b></div>${row('Mỗi sản phẩm',r.perUnit)}${row('Giá hòa vốn',roundUp(r.breakEven))}<span class="stamp ${r.verdict==='keep'?'':'bad'}">${r.label}</span><p>${say}</p>`;
+}
+$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
+$('reset').onclick=()=>{F.forEach(([k,,v])=>$(k).value=show(v));draw()};draw();
+$('rep').innerHTML=REPORT.map(x=>`<div class="rep"><b>${x.name}</b><b class="${x.verdict==='keep'?'':'v'}">${x.label}</b><span>${x.text}</span></div>`).join('');
+$('who').textContent=CONFIG.provider?`Đơn vị phụ trách: ${CONFIG.provider}. Liên hệ hoặc yêu cầu xóa dữ liệu: ${CONFIG.contact}.`:'';
+if(!CONFIG.provider){$('order').hidden=true;$('order').style.display='none';$('intro').textContent='Chưa mở nhận đơn. Trong lúc chờ, bạn cứ dùng máy tính phía trên, miễn phí.'}
+$('order').addEventListener('submit',async e=>{
+ e.preventDefault();const say=t=>$('ok').textContent=t,val=k=>$(k).value.trim(),count=num(val('count'));
+ const contact=val('contact').replace(/\s+/g,' ');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)&&!/^\+?\d{9,14}$/.test(contact.replace(/[ .-]/g,'')))return say('Nhập số Zalo hoặc email để chúng tôi liên hệ được.');
+ if(val('sells').length<2)return say('Cho biết shop bán gì.');
+ if(!(Number.isInteger(count)&&count>=1&&count<=100000))return say('Nhập số mã đang bán, ví dụ 25.');
+ if(!$('agree').checked)return say('Cần bạn đánh dấu đồng ý để chúng tôi được liên hệ.');
+ if(!CONFIG.provider)return say('Bản xem trước, chưa nhận đơn.');
+ if($('website').value)return say('Đã nhận.');
+ const code='SL-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
+ const source=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
+ $('send').disabled=true;say('Đang gửi...');
+ try{const r=await fetch(CONFIG.api,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({code,contact,sells:val('sells'),sku_count:count,worry:val('worry'),source,consent:true})});
+  if(!r.ok)throw 0;$('order').reset();say(`Đã nhận yêu cầu ${code}. Hãy lưu mã này.`)}
+ catch{say(`Chưa gửi được. Thử lại sau, hoặc liên hệ ${CONFIG.contact}.`)}
+ $('send').disabled=false});
+}</script></body></html>
