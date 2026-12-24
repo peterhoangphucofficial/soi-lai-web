@@ -113,12 +113,13 @@ function draw(){
 $('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
 $('reset').onclick=()=>{F.forEach(([k,,v])=>$(k).value=show(v));draw()};draw();
 $('rep').innerHTML=REPORT.map(x=>`<div class="rep"><b>${x.name}</b><b class="${x.verdict==='keep'?'':'v'}">${x.label}</b><span>${x.text}</span></div>`).join('');
-// Liên hệ do chủ tự ghi vào lien-he.txt cạnh trang. Chưa có tệp hợp lệ thì form đóng.
+// Form mở khi có đơn vị phụ trách. lien-he.txt cạnh trang là tùy chọn: có thì hiện thêm liên hệ trực tiếp.
 const openForm=on=>{$('order').hidden=!on;$('order').style.display=on?'':'none';$('intro').textContent=on?'Để lại vài dòng. Có người nhắn lại hỏi thêm và gửi file mẫu. Chưa phải trả tiền ở bước này.':'Chưa mở nhận đơn. Trong lúc chờ, bạn cứ dùng máy tính phía trên, miễn phí.'};
-openForm(false);
+openForm(!!CONFIG.provider);
+if(CONFIG.provider)$('who').textContent=`Đơn vị phụ trách: ${CONFIG.provider}. Muốn xóa thông tin: gửi lại form này, ghi mã SL của bạn và chữ XÓA ở ô cuối.`;
 if(CONFIG.provider)fetch('lien-he.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
  if(!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(t)&&!/^[+\d][\d .-]{8,18}$/.test(t))return;
- CONFIG.contact=t;$('who').textContent=`Đơn vị phụ trách: ${CONFIG.provider}. Liên hệ hoặc yêu cầu xóa dữ liệu: ${t}.`;openForm(true)}).catch(()=>{});
+ CONFIG.contact=t;$('who').textContent=`Đơn vị phụ trách: ${CONFIG.provider}. Liên hệ hoặc yêu cầu xóa dữ liệu: ${t}.`}).catch(()=>{});
 $('order').addEventListener('submit',async e=>{
  e.preventDefault();const say=t=>$('ok').textContent=t,val=k=>$(k).value.trim(),count=num(val('count'));
  const contact=val('contact').replace(/\s+/g,' ');
@@ -126,13 +127,13 @@ $('order').addEventListener('submit',async e=>{
  if(val('sells').length<2)return say('Cho biết shop bán gì.');
  if(!(Number.isInteger(count)&&count>=1&&count<=100000))return say('Nhập số mã đang bán, ví dụ 25.');
  if(!$('agree').checked)return say('Cần bạn đánh dấu đồng ý để chúng tôi được liên hệ.');
- if(!CONFIG.contact)return say('Chưa mở nhận đơn.');
+ if(!CONFIG.provider)return say('Chưa mở nhận đơn.');
  if($('website').value)return say('Đã nhận.');
  const code='SL-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
  const source=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
  $('send').disabled=true;say('Đang gửi...');
  try{const r=await fetch(CONFIG.api,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({code,contact,sells:val('sells'),sku_count:count,worry:val('worry'),source,consent:true})});
   if(!r.ok)throw 0;$('order').reset();say(`Đã nhận yêu cầu ${code}. Hãy lưu mã này.`)}
- catch{say(`Chưa gửi được. Thử lại sau, hoặc liên hệ ${CONFIG.contact}.`)}
+ catch{say(CONFIG.contact?`Chưa gửi được. Thử lại sau, hoặc liên hệ ${CONFIG.contact}.`:'Chưa gửi được, thông tin chưa được lưu. Bạn thử lại sau ít phút.')}
  $('send').disabled=false});
 }</script></body></html>
