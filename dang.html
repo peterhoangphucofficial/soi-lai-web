@@ -2,13 +2,14 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Đăng video thiệp</title><style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#2a0d0f;font:17px/1.5 system-ui,sans-serif}main{max-width:480px;margin:auto;padding:22px 16px 50px}h1{font-size:28px;line-height:1.2;margin:0 0 14px}h2{font-size:19px;margin:24px 0 6px}video{display:block;width:min(100%,240px);border-radius:8px;background:#a3121b}button,a.b{display:block;width:100%;min-height:52px;margin-top:10px;padding:13px;border:0;border-radius:6px;background:#a3121b;color:#fff;font:600 17px system-ui;text-align:center;text-decoration:none;cursor:pointer}a.b{background:#fff;color:#2a0d0f;border:2px solid #2a0d0f}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 system-ui;margin:0;border-left:4px solid #f6c453;padding-left:12px}#m{font-weight:600;min-height:1.5em}</style></head><body><main>
 <h1>Đăng video thiệp</h1>
-<h2>1. Chép lời đăng</h2><pre id="t">Cuối năm phải gửi lời chúc cho cả trăm khách? Dán danh sách tên vào, mỗi người ra một thiệp riêng.
+<h2>1. Chép lời đăng</h2><pre id="t">Khách của bạn sẽ nhận bao nhiêu tin “Kính chúc Quý khách” đầu năm nay? 😅
 
-Ba thiệp đầu miễn phí: https://peterhoangphucofficial.github.io/soi-lai-web/thiep.html?s=REELS
+Bình luận tên một người bạn muốn chúc, mình làm tặng một tấm thiệp có tên họ.
 
-#thieptet #tatnien #banhangonline</pre><button id="c">Chép lời</button>
+Có cả danh sách khách thì tự làm ở đây, ba tấm đầu miễn phí: https://peterhoangphucofficial.github.io/soi-lai-web/thiep.html?s=REELS</pre><button id="c">Chép lời</button>
 <h2>2. Lấy video</h2><video src="video-thiep.mp4" controls playsinline muted preload="metadata"></video><button id="s">Gửi video sang Facebook</button><a class="b" href="video-thiep.mp4" download="video-thiep.mp4">Tải video về máy</a><p id="m" role="status"></p>
 <h2>3. Đăng</h2><p>Trong Facebook, chuyển sang Trang của bạn, chọn Reels, thêm nhạc, dán lời rồi đăng.</p>
+<h2>4. Khi có người bình luận tên</h2><p>Mở trang thu tiền, mục Mời người quen, gõ tên đó để lấy link có sẵn thiệp. Trả lời ngay dưới bình luận trong vài phút đầu.</p>
 </main><script>
 const $=i=>document.getElementById(i);let f;const lay=fetch('video-thiep.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>f=new File([b],'video-thiep.mp4',{type:'video/mp4'})).catch(()=>{});
 $('c').onclick=async()=>{try{await navigator.clipboard.writeText($('t').textContent);$('c').textContent='Đã chép'}catch{getSelection().selectAllChildren($('t'));$('m').textContent='Nhấn giữ đoạn chữ rồi chọn Sao chép.'}};
