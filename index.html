@@ -15,7 +15,7 @@ h1,h2{line-height:1.1;margin:0 0 14px;text-wrap:balance;font-weight:800}h1{font-
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:20px}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}
 input{width:100%;height:46px;margin-top:3px;padding:0 12px;font:700 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px}input[aria-invalid=true]{border-color:#e0101a;outline:2px solid #e0101a}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.bill{background:#fff;color:#1b1410;font:15px/1.5 "JetBrains Mono",monospace;padding:26px 20px 34px;box-shadow:10px 12px 0 rgb(0 0 0/.18);position:sticky;top:20px}
+.bill{background:#fff;color:#1b1410;font:15px/1.5 "JetBrains Mono",monospace;padding:26px 20px 34px;box-shadow:10px 12px 0 rgb(0 0 0/.18);position:relative}
 .bill::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fff 50%,#0000 50%) 0 0/14px 10px,linear-gradient(-135deg,#fff 50%,#0000 50%) 0 0/14px 10px}
 .bill h2{font:800 19px "Be Vietnam Pro",sans-serif;text-align:center;margin:0}.bill small{display:block;text-align:center;font-size:13px;margin-bottom:10px}
 .bill div{display:flex;justify-content:space-between;gap:10px}.bill div b{white-space:nowrap}.bill hr{border:0;border-top:2px dashed #1b1410;margin:10px 0}.bill .sum{font-size:21px;font-weight:700}.bad{color:#b81219}
@@ -23,7 +23,7 @@ input{width:100%;height:46px;margin-top:3px;padding:0 12px;font:700 16px "JetBra
 .bill p{font:15px/1.45 "Be Vietnam Pro",sans-serif;margin:10px 0 0}
 button{font:600 16px "Be Vietnam Pro",sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}button.s{background:#0000;color:var(--ink);border:2px solid var(--line)}
 .rep{border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,13em) minmax(0,12em) minmax(0,1fr);gap:4px 18px;padding:12px 0}.rep b.v{color:var(--red)}
-a{color:inherit;font-weight:600}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}.price{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;margin:0 0 12px}
+a{color:inherit;font-weight:600}a.cta{display:inline-block;padding:12px 22px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}.price{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;margin:0 0 12px}
 input[type=checkbox]{accent-color:var(--red)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}ul{margin:0;padding-left:20px}li{margin-bottom:7px}
 details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer;min-height:28px}details p{margin:8px 0 0}footer{font-size:14px}
 @media(max-width:760px){.hero,.two,.steps{grid-template-columns:minmax(0,1fr)}.bill{position:relative;top:0}.rep{grid-template-columns:minmax(0,1fr)}}
@@ -33,15 +33,15 @@ details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;
 <form id="f"></form>
 <p style="margin-top:14px;font-size:14px">Đang điền số ví dụ. Mức phí và thuế thật xem trong bảng đối soát của shop bạn, vì mỗi ngành hàng và chương trình mỗi khác.</p>
 <button class="s" id="reset">Điền lại số ví dụ</button></div>
-<div class="bill" id="bill" aria-live="polite"></div></section>
-<section><h2>Soi một mã thì miễn phí. Soi cả shop thì gửi chúng tôi làm.</h2>
-<p>Máy tính lãi miễn phí trên mạng có nhiều. Cái khó là gom đủ số của mấy chục mã rồi quyết định làm gì với từng mã. Báo cáo Soi Lãi làm phần đó. Trích từ báo cáo của một shop ví dụ:</p><div id="rep"></div><p style="margin-top:14px"><a href="bao-cao-mau.html">Xem cả báo cáo mẫu</a></p></section>
+<div><div class="bill" id="bill" aria-live="polite"></div><p style="margin:30px 0 0"><a class="cta" href="#dat">Soi cả shop, xem trước miễn phí</a></p></div></section>
+<section><h2>Gửi bảng của shop, xem kết quả trước, ưng mới trả tiền.</h2>
+<p>Máy tính lãi miễn phí trên mạng có nhiều. Cái khó là gom đủ số của mấy chục mã rồi quyết định làm gì với từng mã. Báo cáo Soi Lãi làm phần đó. Trích từ báo cáo của một shop ví dụ:</p><div id="rep"></div><p style="margin-top:14px"><a href="bao-cao-mau.html" data-ev="xem_mau">Xem cả báo cáo mẫu</a> &nbsp; <a href="Soi-Lai-mau-nhap-lieu.xlsx" download data-ev="tai_mau">Tải bảng nhập liệu (Excel)</a></p></section>
 <section class="k"><h2>Ba bước, không cần đưa mật khẩu shop</h2><div class="steps">
 <div><h3>Bạn điền một bảng</h3><p>Giá bán, giá vốn, số đã giao, số hoàn, tiền quảng cáo của từng mã. Không gửi tên hay số điện thoại người mua.</p></div>
 <div><h3>Chúng tôi soi từng mã</h3><p>Phần mềm tính theo công thức cố định. Có người kiểm lại trước khi gửi và chịu trách nhiệm về kết quả.</p></div>
-<div><h3>Bạn nhận danh sách việc</h3><p>Mỗi mã một kết luận: giữ, sửa giá, cắt quảng cáo, tăng giá hoặc ngừng. Kèm giá hòa vốn và giá cần bán.</p></div></div></section>
-<section class="two"><div><h2>Một lần soi</h2><p class="price">299.000đ</p><ul><li>Tối đa 50 mã đang bán</li><li>Có báo cáo trong 48 giờ sau khi đủ số liệu và thanh toán</li><li>Tính lại miễn phí 1 lần trong 7 ngày</li><li>Không có mã nào cần sửa giá, cắt quảng cáo hoặc ngừng bán: hoàn 100%</li><li>Xóa file của bạn sau 30 ngày</li></ul><p style="margin-top:14px;font-size:14px">Khi xử lý file, chúng tôi có dùng công cụ AI của bên thứ ba, có thể đặt ở nước ngoài. Bạn có thể đổi tên sản phẩm thành ký hiệu. <a href="dieu-khoan.html">Đọc điều khoản đầy đủ</a>.</p></div>
-<div><h2>Đặt soi shop</h2><p id="intro">Để lại vài dòng. Có người nhắn lại hỏi thêm và gửi file mẫu. Chưa phải trả tiền ở bước này.</p>
+<div><h3>Bạn xem trước, rồi mới quyết</h3><p>Bản xem trước miễn phí cho biết bao nhiêu mã đang lỗ, mất bao nhiêu tiền, và lời khuyên trọn vẹn cho mã nặng nhất. Trả tiền thì nhận đủ cả shop: mỗi mã một kết luận: giữ, sửa giá, cắt quảng cáo, tăng giá hoặc ngừng. Kèm giá hòa vốn và giá cần bán.</p></div></div></section>
+<section class="two"><div><h2>Một lần soi</h2><p class="price">299.000đ</p><ul><li>Tối đa 50 mã đang bán</li><li>Xem trước miễn phí trong 48 giờ sau khi đủ số liệu</li><li>Ưng thì trả tiền, nhận bản đầy đủ trong 24 giờ</li><li>Tính lại miễn phí 1 lần trong 7 ngày</li><li>Không có mã nào cần sửa giá, cắt quảng cáo hoặc ngừng bán: không thu tiền</li><li>Xóa file của bạn sau 30 ngày</li></ul><p style="margin-top:14px;font-size:14px">Khi xử lý file, chúng tôi có dùng công cụ AI của bên thứ ba, có thể đặt ở nước ngoài. Bạn có thể đổi tên sản phẩm thành ký hiệu. <a href="dieu-khoan.html">Đọc điều khoản đầy đủ</a>.</p></div>
+<div id="dat"><h2>Xin xem trước miễn phí</h2><p id="intro">Để lại vài dòng. Có người nhắn lại hướng dẫn điền bảng. Xem trước không mất tiền.</p>
 <form id="order" style="grid-template-columns:minmax(0,1fr)" novalidate>
 <label for="contact">Số Zalo hoặc email<input id="contact" maxlength="120" autocomplete="off"></label>
 <label for="sells">Shop bán gì<input id="sells" maxlength="200" autocomplete="off"></label>
@@ -55,7 +55,9 @@ details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;
 <details><summary>Tôi không nhớ chính xác giá vốn thì sao?</summary><p>Mã nào thiếu giá vốn thì không kết luận được. Bạn có thể ước lượng, và báo cáo chỉ đúng tới mức con số đó.</p></details>
 <details><summary>Tăng giá theo báo cáo có mất đơn không?</summary><p>Có thể. Giá đề xuất giả định số đơn giữ nguyên, nên hãy thử từng mã và theo dõi trước khi áp dụng rộng.</p></details>
 <details><summary>Có phải tư vấn thuế không?</summary><p>Không. Báo cáo chỉ trừ phần thuế sàn đã khấu trừ theo số bạn cung cấp.</p></details></section>
-<footer class="k">Soi Lãi. Công cụ độc lập, không thuộc và không được bảo trợ bởi Shopee hay TikTok Shop.</footer>
+<section id="gy" hidden><h2>Chỗ nào làm bạn chưa muốn dùng?</h2><p>Nói thẳng giúp chúng tôi, một câu cũng được. Góp ý không kèm tên. Đừng ghi số điện thoại hay email ở đây.</p>
+<form id="fb" style="grid-template-columns:minmax(0,1fr)" novalidate><label for="note">Góp ý của bạn<input id="note" maxlength="500" autocomplete="off"></label><button class="s">Gửi góp ý</button><p id="fbok" role="status" style="font-weight:600"></p></form></section>
+<footer class="k">Soi Lãi. Công cụ độc lập, không thuộc và không được bảo trợ bởi Shopee hay TikTok Shop. Trang đếm lượt xem và lượt bấm ẩn danh để cải thiện, không dùng cookie.</footer>
 <script>// Lõi tính lãi. Dùng chung cho trang web và báo cáo, không có phụ thuộc.
 (function (root) {
   const LABEL = { stop: 'Tăng giá hoặc ngừng', ads: 'Cắt quảng cáo', price: 'Sửa giá', keep: 'Giữ', nodata: 'Chưa đủ dữ liệu' };
@@ -117,12 +119,21 @@ $('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.prev
 $('reset').onclick=()=>{F.forEach(([k,,v])=>$(k).value=show(v));draw()};draw();
 $('rep').innerHTML=REPORT.map(x=>`<div class="rep"><b>${x.name}</b><b class="${x.verdict==='keep'?'':'v'}">${x.label}</b><span>${x.text}</span></div>`).join('');
 // Form mở khi có đơn vị phụ trách. lien-he.txt cạnh trang là tùy chọn: có thì hiện thêm liên hệ trực tiếp.
-const openForm=on=>{$('order').hidden=!on;$('order').style.display=on?'':'none';$('intro').textContent=on?'Để lại vài dòng. Có người nhắn lại hỏi thêm và gửi file mẫu. Chưa phải trả tiền ở bước này.':'Chưa mở nhận đơn. Trong lúc chờ, bạn cứ dùng máy tính phía trên, miễn phí.'};
+const openForm=on=>{$('order').hidden=!on;$('order').style.display=on?'':'none';$('intro').textContent=on?'Để lại vài dòng. Có người nhắn lại hướng dẫn điền bảng. Xem trước không mất tiền.':'Chưa mở nhận đơn. Trong lúc chờ, bạn cứ dùng máy tính phía trên, miễn phí.'};
 openForm(!!CONFIG.provider);
 if(CONFIG.provider)$('who').textContent=`Đơn vị phụ trách: ${CONFIG.provider}. Muốn xóa thông tin: gửi lại form này, ghi mã SL của bạn và chữ XÓA ở ô cuối.`;
 if(CONFIG.provider)fetch('lien-he.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
  if(!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(t)&&!/^[+\d][\d .-]{8,18}$/.test(t))return;
  CONFIG.contact=t;$('who').textContent=`Đơn vị phụ trách: ${CONFIG.provider}. Liên hệ hoặc yêu cầu xóa dữ liệu: ${t}.`}).catch(()=>{});
+const source=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24),seen=new Set();
+// Đếm ẩn danh, mỗi loại một lần mỗi lượt mở trang. ?s=THU là chủ tự thử, không đếm.
+const put=(kind,note='')=>fetch(CONFIG.api.replace(/leads$/,'events'),{method:'POST',keepalive:true,headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind,source,note})});
+const ev=k=>{if(!CONFIG.provider||source==='THU'||seen.has(k))return;seen.add(k);put(k).catch(()=>{})};
+$('gy').hidden=!CONFIG.provider;ev('xem');$('f').addEventListener('input',()=>ev('thu_may_tinh'));$('order').addEventListener('focusin',()=>ev('mo_form'));
+document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>ev(a.dataset.ev)));
+$('fb').addEventListener('submit',async e=>{e.preventDefault();const t=$('note').value.trim(),say=x=>$('fbok').textContent=x;
+ if(t.length<3)return say('Viết giúp vài chữ rồi gửi.');
+ try{const r=await put('gop_y',t);if(!r.ok)throw 0;$('note').value='';say('Đã nhận góp ý. Cảm ơn bạn.')}catch{say('Chưa gửi được, bạn thử lại sau ít phút.')}});
 $('order').addEventListener('submit',async e=>{
  e.preventDefault();const say=t=>$('ok').textContent=t,val=k=>$(k).value.trim(),count=num(val('count'));
  const contact=val('contact').replace(/\s+/g,' ');
@@ -133,10 +144,9 @@ $('order').addEventListener('submit',async e=>{
  if(!CONFIG.provider)return say('Chưa mở nhận đơn.');
  if($('website').value)return say('Đã nhận.');
  const code='SL-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
- const source=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
  $('send').disabled=true;say('Đang gửi...');
  try{const r=await fetch(CONFIG.api,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({code,contact,sells:val('sells'),sku_count:count,worry:val('worry'),source,consent:true})});
-  if(!r.ok)throw 0;$('order').reset();say(`Đã nhận yêu cầu ${code}. Hãy lưu mã này.`)}
- catch{say(CONFIG.contact?`Chưa gửi được. Thử lại sau, hoặc liên hệ ${CONFIG.contact}.`:'Chưa gửi được, thông tin chưa được lưu. Bạn thử lại sau ít phút.')}
+  if(!r.ok)throw 0;ev('gui_don');$('order').reset();say(`Đã nhận yêu cầu ${code}. Hãy lưu mã này.`)}
+ catch{ev('loi_gui');say(CONFIG.contact?`Chưa gửi được. Thử lại sau, hoặc liên hệ ${CONFIG.contact}.`:'Chưa gửi được, thông tin chưa được lưu. Bạn thử lại sau ít phút.')}
  $('send').disabled=false});
 }</script></body></html>
