@@ -94,7 +94,7 @@ details{border-top:2px solid var(--line);padding:12px 0}summary{font-weight:600;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>{
-const CONFIG={"provider":""};
+const CONFIG={"api":"https://nxwnoatvnzrdifiquqny.supabase.co/rest/v1/leads","key":"sb_publishable_9XQQxKbwIKJY2ietROejuw_zpFSHY_E","provider":"Petez"};
 const REPORT=[{"name":"Váy đầm hoa","verdict":"stop","label":"Tăng giá hoặc ngừng","text":"Lỗ cả kỳ 946.400đ. Giá hòa vốn 360.000đ, cao hơn giá đang bán."},{"name":"Áo thun cổ tròn","verdict":"ads","label":"Cắt quảng cáo","text":"Lỗ cả kỳ 364.200đ. Quảng cáo nên tối đa 4.267.800đ."},{"name":"Mũ lưỡi trai","verdict":"price","label":"Sửa giá","text":"Lãi cả kỳ 552.560đ. Giá cần bán 134.000đ."},{"name":"Quần short kaki","verdict":"keep","label":"Giữ","text":"Lãi cả kỳ 4.287.750đ. Giá hòa vốn 177.000đ."},{"name":"Túi tote","verdict":"keep","label":"Giữ","text":"Lãi cả kỳ 4.291.650đ. Giá hòa vốn 63.000đ."}];
 const F=[['price','Giá bán',199000],['voucher','Voucher shop chịu',10000],['cost','Giá vốn',85000],['pack','Đóng gói',4000],['feePct','Phí sàn (%)',20],['taxPct','Thuế sàn khấu trừ (%)',1.5],['orderFee','Phí cố định mỗi đơn',3000],['returnCost','Mất thêm mỗi đơn hoàn',15000],['sold','Số đã giao',120],['returned','Số đơn hoàn',12],['ads','Quảng cáo cả kỳ',6900000],['target','Mục tiêu lãi (%)',10]];
 const $=i=>document.getElementById(i),{analyse,num,vnd,roundUp}=SoiLai,show=v=>v.toLocaleString('vi-VN');
@@ -113,8 +113,12 @@ function draw(){
 $('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
 $('reset').onclick=()=>{F.forEach(([k,,v])=>$(k).value=show(v));draw()};draw();
 $('rep').innerHTML=REPORT.map(x=>`<div class="rep"><b>${x.name}</b><b class="${x.verdict==='keep'?'':'v'}">${x.label}</b><span>${x.text}</span></div>`).join('');
-$('who').textContent=CONFIG.provider?`Đơn vị phụ trách: ${CONFIG.provider}. Liên hệ hoặc yêu cầu xóa dữ liệu: ${CONFIG.contact}.`:'';
-if(!CONFIG.provider){$('order').hidden=true;$('order').style.display='none';$('intro').textContent='Chưa mở nhận đơn. Trong lúc chờ, bạn cứ dùng máy tính phía trên, miễn phí.'}
+// Liên hệ do chủ tự ghi vào lien-he.txt cạnh trang. Chưa có tệp hợp lệ thì form đóng.
+const openForm=on=>{$('order').hidden=!on;$('order').style.display=on?'':'none';$('intro').textContent=on?'Để lại vài dòng. Có người nhắn lại hỏi thêm và gửi file mẫu. Chưa phải trả tiền ở bước này.':'Chưa mở nhận đơn. Trong lúc chờ, bạn cứ dùng máy tính phía trên, miễn phí.'};
+openForm(false);
+if(CONFIG.provider)fetch('lien-he.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();
+ if(!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(t)&&!/^[+\d][\d .-]{8,18}$/.test(t))return;
+ CONFIG.contact=t;$('who').textContent=`Đơn vị phụ trách: ${CONFIG.provider}. Liên hệ hoặc yêu cầu xóa dữ liệu: ${t}.`;openForm(true)}).catch(()=>{});
 $('order').addEventListener('submit',async e=>{
  e.preventDefault();const say=t=>$('ok').textContent=t,val=k=>$(k).value.trim(),count=num(val('count'));
  const contact=val('contact').replace(/\s+/g,' ');
@@ -122,7 +126,7 @@ $('order').addEventListener('submit',async e=>{
  if(val('sells').length<2)return say('Cho biết shop bán gì.');
  if(!(Number.isInteger(count)&&count>=1&&count<=100000))return say('Nhập số mã đang bán, ví dụ 25.');
  if(!$('agree').checked)return say('Cần bạn đánh dấu đồng ý để chúng tôi được liên hệ.');
- if(!CONFIG.provider)return say('Bản xem trước, chưa nhận đơn.');
+ if(!CONFIG.contact)return say('Chưa mở nhận đơn.');
  if($('website').value)return say('Đã nhận.');
  const code='SL-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
  const source=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
